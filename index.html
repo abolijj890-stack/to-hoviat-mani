@@ -92,4 +92,101 @@ main{position:relative;z-index:2;max-width:1100px;margin:auto;padding:45px 20px 
  });
 })();
 </script>
+ 
+<script>
+(async function () {
+  const SUPABASE_URL = 'https://lufyrbmlepwlyzemfgcp.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable__n98lhw3ivlXXDJgI8ioQA_4pZ39Ijd';
+
+  const section = document.createElement('section');
+  section.id = 'supabase-poems';
+  section.style.cssText = `
+    max-width:900px;
+    margin:60px auto;
+    padding:24px;
+    color:#fff;
+    direction:rtl;
+    font-family:inherit;
+  `;
+
+  section.innerHTML = `
+    <h2 style="text-align:center;color:#ff7043">
+      آرشیو شعرها 🌙
+    </h2>
+    <p id="poems-status" style="text-align:center">
+      در حال دریافت شعرها...
+    </p>
+    <div id="poems-list"></div>
+  `;
+
+  const footer = document.querySelector('footer');
+  if (footer) footer.before(section);
+  else document.body.appendChild(section);
+
+  const status = section.querySelector('#poems-status');
+  const list = section.querySelector('#poems-list');
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL +
+      '/rest/v1/poems?select=id,title,content,telegram_url,published_at&order=published_at.desc',
+      {
+        headers: {
+          apikey: SUPABASE_KEY,
+          Authorization: 'Bearer ' + SUPABASE_KEY
+        }
+      }
+    );
+
+    if (!response.ok) throw new Error('خطا در دریافت اطلاعات');
+
+    const poems = await response.json();
+
+    if (!poems.length) {
+      status.textContent = 'هنوز شعری در آرشیو ثبت نشده است.';
+      return;
+    }
+
+    status.remove();
+
+    poems.forEach(poem => {
+      const card = document.createElement('article');
+      card.style.cssText = `
+        background:rgba(255,255,255,.06);
+        border:1px solid rgba(255,120,70,.3);
+        border-radius:18px;
+        padding:20px;
+        margin:18px 0;
+        line-height:2;
+        white-space:pre-wrap;
+      `;
+
+      const title = document.createElement('h3');
+      title.textContent = poem.title || 'شعر تازه';
+
+      const content = document.createElement('p');
+      content.textContent = poem.content;
+
+      card.append(title, content);
+
+      if (poem.telegram_url) {
+        const link = document.createElement('a');
+        link.href = poem.telegram_url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'مشاهده پست تلگرام';
+        link.style.color = '#ff9875';
+        card.appendChild(link);
+      }
+
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    status.textContent = 'دریافت شعرها ناموفق بود. اتصال را بررسی کنید.';
+    console.error(error);
+  }
+})();
+</script>
+
 </body></html>
