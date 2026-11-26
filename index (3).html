@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050609"><title>تو هویت منی | دنیایی از شعر و احساس</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#050609;--fg:#f6eee8;--muted:#a99b94;--orange:#f29a62;--line:rgba(255,190,145,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:Vazirmatn,Tahoma,sans-serif;overflow-x:hidden}
+.hero{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 38%,#32150f55,transparent 48%),#050609}
+#space{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#05060922,transparent 48%,#050609 100%);z-index:1}
+.nav{position:absolute;top:0;left:0;right:0;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:24px clamp(18px,5vw,70px)}
+.brand{font-size:12px;letter-spacing:3px;color:#e9a477;font-weight:700;direction:ltr}
+.nav a{color:#d7c5ba;text-decoration:none;font-size:13px;border:1px solid var(--line);padding:9px 15px;border-radius:30px;background:#120e0d88;backdrop-filter:blur(10px)}
+.hero-copy{position:absolute;z-index:3;left:20px;right:20px;bottom:9%;text-align:center;pointer-events:none}
+.kicker{color:#e59a6d;font-size:11px;letter-spacing:4px;direction:ltr;margin-bottom:12px}
+h1{font-size:clamp(36px,8vw,76px);line-height:1.25;margin:0 0 12px;font-weight:700;text-shadow:0 5px 35px #000}
+.subtitle{font-size:clamp(13px,2.3vw,17px);color:#c0ada3;font-weight:300;margin:0 auto 25px}
+.cta{pointer-events:auto;display:inline-flex;align-items:center;gap:9px;color:#160b08;text-decoration:none;background:linear-gradient(135deg,#ffd0a2,#d97848);padding:12px 22px;border-radius:30px;font-size:13px;font-weight:700;box-shadow:0 8px 35px #b64d2735;transition:.25s}
+.cta:hover{transform:translateY(-3px);box-shadow:0 12px 40px #b64d2755}.scroll{margin-top:27px;color:#897a73;font-size:10px;letter-spacing:2px;direction:ltr}.scroll:after{content:"";display:block;width:1px;height:35px;background:linear-gradient(#d88c60,transparent);margin:10px auto 0}
+main{position:relative;z-index:2;max-width:1100px;margin:auto;padding:45px 20px 90px}
+.section-head{text-align:center;margin:0 auto 28px}.section-head small{color:#d98a5d;letter-spacing:3px;direction:ltr;display:block;font-size:10px}.section-head h2{font-size:27px;margin:9px 0 5px}.section-head p{font-size:13px;color:var(--muted);margin:0}
+.tools{display:flex;gap:10px;max-width:650px;margin:0 auto 24px}.search{flex:1;min-width:0;background:#100e10;border:1px solid var(--line);border-radius:14px;padding:13px 16px;color:white;font:inherit;outline:none}.search:focus{border-color:#bc714b}
+.poems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.poem{background:linear-gradient(145deg,#171113,#0c0b0e);border:1px solid var(--line);border-radius:18px;padding:20px;min-height:150px;position:relative;overflow:hidden}.poem p{white-space:pre-line;line-height:2.1;font-size:14px;margin:0 0 16px;position:relative}.poem footer{display:flex;justify-content:space-between;color:#8f7e76;font-size:10px;position:relative}.empty{grid-column:1/-1;text-align:center;color:#998a83;padding:30px;border:1px dashed var(--line);border-radius:16px;font-size:13px}
+.note{text-align:center;color:#766b67;font-size:11px;margin-top:28px;line-height:2}footer.site{border-top:1px solid #ffffff0d;padding:25px;text-align:center;color:#796d68;font-size:11px;position:relative;z-index:2}
+@media(max-width:650px){.hero{min-height:92svh}.nav{padding:18px}.brand{font-size:10px}.hero-copy{bottom:8%}.poems{grid-template-columns:1fr}main{padding-top:35px}.poem{min-height:unset}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta{transition:none}}
+</style>
+</head>
+<body>
+<section class="hero" id="home">
+<canvas id="space" aria-label="ماه کروی سه‌بعدی و ستاره‌های متحرک"></canvas>
+<header class="nav"><div class="brand">YOU ARE MY IDENTITY</div><a href="#poetry">آرشیو شعرها</a></header>
+<div class="hero-copy"><div class="kicker">A WORLD MADE OF WORDS</div><h1>تو هویت منی</h1><p class="subtitle">بعضی کلمات، فقط خوانده نمی‌شوند؛ زندگی می‌شوند.</p><a class="cta" href="#poetry">ورود به دنیای شعرها <span>←</span></a><div class="scroll">SCROLL TO EXPLORE</div></div>
+</section>
+<main id="poetry"><div class="section-head"><small>THE POETRY ARCHIVE</small><h2>آرشیو شعرها</h2><p>کلماتی برای هر حال و هر لحظه</p></div>
+<div class="tools"><input class="search" id="search" placeholder="جست‌وجو در شعرها..." aria-label="جست‌وجو در شعرها"></div>
+<div class="poems" id="poems"><div class="empty">هنوز شعری منتشر نشده است؛ به‌زودی نوشته‌های کانال اینجا نمایش داده می‌شوند.</div></div>
+<p class="note">پست‌های جدید کانال پس از راه‌اندازی اتصال تلگرام، به‌صورت خودکار در این آرشیو قرار می‌گیرند.</p></main>
+<footer class="site">© تو هویت منی · YOU ARE MY IDENTITY</footer>
+<script>
+(() => {
+  const canvas = document.querySelector('#space');
+  const hero = document.querySelector('.hero');
+  const ctx = canvas && canvas.getContext('2d');
+  if (!ctx) return;
+
+  let w = 0, h = 0, dpr = 1, frame = 0, pointerX = 0, pointerY = 0;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stars = Array.from({length: 190}, () => ({
+    x: Math.random(), y: Math.random(), r: .35 + Math.random() * 1.25,
+    phase: Math.random() * Math.PI * 2, speed: .3 + Math.random() * .8
+  }));
+  const craters = Array.from({length: 42}, (_, i) => {
+    const a = i * 2.3999632297;
+    const radius = Math.sqrt((i + .5) / 42) * .88;
+    return {
+      x: Math.cos(a) * radius,
+      y: Math.sin(a) * radius,
+      r: .025 + Math.random() * .065,
+      shade: .10 + Math.random() * .17
+    };
+  });
+
+  function resize() {
+    const rect = hero.getBoundingClientRect();
+    w = Math.max(1, rect.width);
+    h = Math.max(1, rect.height);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize, {passive:true});
+  window.addEventListener('pointermove', e => {
+    pointerX = (e.clientX / Math.max(1, innerWidth) - .5);
+    pointerY = (e.clientY / Math.max(1, innerHeight) - .5);
+  }, {passive:true});
+  resize();
+
+  function draw(t) {
+    frame = requestAnimationFrame(draw);
+    const time = reduceMotion ? 0 : t * .001;
+    ctx.clearRect(0, 0, w, h);
+
+    // Soft ambient glow behind the moon
+    const cx = w * .5 + pointerX * 12;
+    const cy = h * .385 + pointerY * 8;
+    const radius = Math.min(w * .255, h * .205, 154);
+    const halo = ctx.createRadialGradient(cx, cy, radius * .35, cx, cy, radius * 2.25);
+    halo.addColorStop(0, 'rgba(229,119,70,.20)');
+    halo.addColorStop(.48, 'rgba(155,66,39,.09)');
+    halo.addColorStop(1, 'rgba(5,6,9,0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath(); ctx.arc(cx, cy, radius * 2.25, 0, Math.PI * 2); ctx.fill();
+
+    // Star field, with subtle twinkle and depth movement
+    for (const s of stars) {
+      const twinkle = .42 + .48 * (Math.sin(time * s.speed + s.phase) * .5 + .5);
+      const sx = s.x * w + pointerX * (s.r * 5);
+      const sy = s.y * h + pointerY * (s.r * 4);
+      ctx.globalAlpha = twinkle;
+      ctx.fillStyle = s.r > 1.25 ? '#ffd8bd' : '#d9b6a2';
+      ctx.beginPath(); ctx.arc(sx, sy, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // A warm, cratered moon. The horizontal shift gives a gentle 3D turn.
+    const spin = reduceMotion ? .25 : time * .22;
+    const moonX = cx + Math.sin(spin) * 9;
+    const moonY = cy + Math.sin(time * .45) * 3;
+    ctx.save();
+    ctx.translate(moonX, moonY);
+    ctx.rotate(-.12);
+    ctx.shadowColor = 'rgba(235,117,66,.34)';
+    ctx.shadowBlur = radius * .42;
+
+    const sphere = ctx.createRadialGradient(-radius*.38, -radius*.42, radius*.05, radius*.08, radius*.08, radius*1.12);
+    sphere.addColorStop(0, '#ffd19a');
+    sphere.addColorStop(.28, '#e99a61');
+    sphere.addColorStop(.68, '#bd6846');
+    sphere.addColorStop(1, '#6f3029');
+    ctx.fillStyle = sphere;
+    ctx.beginPath(); ctx.arc(0, 0, radius, 0, Math.PI*2); ctx.fill();
+    ctx.shadowBlur = 0;
+
+    ctx.save();
+    ctx.beginPath(); ctx.arc(0, 0, radius-.5, 0, Math.PI*2); ctx.clip();
+    for (const c of craters) {
+      const x = c.x * radius * Math.cos(spin * .65);
+      const y = c.y * radius;
+      const rx = c.r * radius * (.35 + .65 * Math.abs(Math.cos(spin * .65)));
+      const rr = c.r * radius;
+      ctx.fillStyle = `rgba(75,31,24,${c.shade})`;
+      ctx.beginPath(); ctx.ellipse(x, y, Math.max(1, rx), Math.max(1, rr), 0, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,207,157,.16)';
+      ctx.lineWidth = Math.max(.7, radius*.006);
+      ctx.beginPath(); ctx.ellipse(x-rx*.12, y-rr*.12, Math.max(1,rx*.83), Math.max(1,rr*.83), 0, Math.PI*1.05, Math.PI*1.9); ctx.stroke();
+    }
+    const shade = ctx.createLinearGradient(-radius, -radius*.2, radius, radius*.25);
+    shade.addColorStop(0, 'rgba(255,210,159,.04)');
+    shade.addColorStop(.58, 'rgba(30,12,13,.04)');
+    shade.addColorStop(1, 'rgba(20,7,10,.42)');
+    ctx.fillStyle = shade; ctx.fillRect(-radius, -radius, radius*2, radius*2);
+    ctx.restore();
+
+    ctx.strokeStyle = 'rgba(255,206,157,.34)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(0, 0, radius-.7, 0, Math.PI*2); ctx.stroke();
+    ctx.restore();
+
+    // A few drifting warm dust motes
+    for (let i = 0; i < 24; i++) {
+      const x = ((i * 83 + time * (reduceMotion ? 0 : 5)) % (w + 30)) - 15;
+      const y = (i * 47) % Math.max(1, h);
+      ctx.globalAlpha = .18 + .18 * Math.sin(time + i);
+      ctx.fillStyle = '#e78d5b';
+      ctx.beginPath(); ctx.arc(x, y, .8, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  frame = requestAnimationFrame(draw);
+  document.querySelector('#search')?.addEventListener('input', e => {
+    const q = e.target.value.trim().toLocaleLowerCase();
+    document.querySelectorAll('.poem').forEach(card => {
+      card.hidden = !card.innerText.toLocaleLowerCase().includes(q);
+    });
+  });
+})();
+</script>
+</body></html>
