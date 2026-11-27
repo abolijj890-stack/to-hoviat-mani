@@ -93,38 +93,26 @@ main{position:relative;z-index:2;max-width:1100px;margin:auto;padding:45px 20px 
 })();
 </script>
  
+
 <script>
 (async function () {
-  const SUPABASE_URL = 'https://lufyrbmlepwlyzemfgcp.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable__n98lhw3ivlXXDJgI8ioQA_4pZ39Ijd';
+  const SUPABASE_URL =
+    'https://lufyrbmlepwlyzemfgcp.supabase.co';
 
-  const section = document.createElement('section');
-  section.id = 'supabase-poems';
-  section.style.cssText = `
-    max-width:900px;
-    margin:60px auto;
-    padding:24px;
-    color:#fff;
-    direction:rtl;
-    font-family:inherit;
-  `;
+  const SUPABASE_KEY =
+    'sb_publishable__n98lhw3ivlXXDJgI8ioQA_4pZ39Ijd';
 
-  section.innerHTML = `
-    <h2 style="text-align:center;color:#ff7043">
-      آرشیو شعرها 🌙
-    </h2>
-    <p id="poems-status" style="text-align:center">
-      در حال دریافت شعرها...
-    </p>
-    <div id="poems-list"></div>
-  `;
+  const container = document.querySelector('#poems');
 
-  const footer = document.querySelector('footer');
-  if (footer) footer.before(section);
-  else document.body.appendChild(section);
+  if (!container) return;
 
-  const status = section.querySelector('#poems-status');
-  const list = section.querySelector('#poems-list');
+  const showMessage = (message) => {
+    container.innerHTML = '';
+    const box = document.createElement('div');
+    box.className = 'empty';
+    box.textContent = message;
+    container.appendChild(box);
+  };
 
   try {
     const response = await fetch(
@@ -138,36 +126,40 @@ main{position:relative;z-index:2;max-width:1100px;margin:auto;padding:45px 20px 
       }
     );
 
-    if (!response.ok) throw new Error('خطا در دریافت اطلاعات');
+    if (!response.ok) {
+      throw new Error('Database connection failed');
+    }
 
     const poems = await response.json();
 
     if (!poems.length) {
-      status.textContent = 'هنوز شعری در آرشیو ثبت نشده است.';
+      showMessage('هنوز شعری منتشر نشده است؛ به‌زودی نوشته‌های کانال اینجا نمایش داده می‌شوند.');
       return;
     }
 
-    status.remove();
+    container.innerHTML = '';
 
     poems.forEach(poem => {
       const card = document.createElement('article');
-      card.style.cssText = `
-        background:rgba(255,255,255,.06);
-        border:1px solid rgba(255,120,70,.3);
-        border-radius:18px;
-        padding:20px;
-        margin:18px 0;
-        line-height:2;
-        white-space:pre-wrap;
-      `;
+      card.className = 'poem';
 
       const title = document.createElement('h3');
       title.textContent = poem.title || 'شعر تازه';
+      title.style.color = '#f29a62';
 
       const content = document.createElement('p');
       content.textContent = poem.content;
 
-      card.append(title, content);
+      const footer = document.createElement('footer');
+
+      const date = document.createElement('span');
+      date.textContent = new Date(
+        poem.published_at
+      ).toLocaleDateString('fa-IR');
+
+      footer.appendChild(date);
+
+      card.append(title, content, footer);
 
       if (poem.telegram_url) {
         const link = document.createElement('a');
@@ -175,18 +167,19 @@ main{position:relative;z-index:2;max-width:1100px;margin:auto;padding:45px 20px 
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.textContent = 'مشاهده پست تلگرام';
-        link.style.color = '#ff9875';
+        link.style.color = '#f29a62';
         card.appendChild(link);
       }
 
-      list.appendChild(card);
+      container.appendChild(card);
     });
 
   } catch (error) {
-    status.textContent = 'دریافت شعرها ناموفق بود. اتصال را بررسی کنید.';
     console.error(error);
+    showMessage('دریافت شعرها با مشکل مواجه شد. لطفاً دوباره تلاش کنید.');
   }
 })();
 </script>
+
 
 </body></html>
